@@ -1,2 +1,4 @@
 CLAUDE.md
 /reference/
+__pycache__/
+*.pyc
