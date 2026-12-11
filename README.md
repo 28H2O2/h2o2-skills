@@ -177,16 +177,11 @@ h2o2-skills/
     ├── h2o2-research-html/
     │   ├── SKILL.md / README.md / LICENSE
     │   ├── assets/openclaw-brief.html / source-review.html
-    │   ├── references/diagram-grammar.md / visual-tokens.md
-    │   └── tests/check_browser.py
+    │   ├── scripts/lint_page.py
+    │   └── tests/check_browser.py / test_lint_page.py
     ├── h2o2-agent-trajectory-html/      ← 独立包含下方 V1.4 的脚本、模板、示例与测试
     ├── h2o2-research-design-html/       ← 原目录保留为兼容入口
     │   ├── SKILL.md / README.md / LICENSE / CHANGELOG.md
-    │   ├── references/
-    │   │   ├── design-guidelines.md
-    │   │   ├── typography.md
-    │   │   ├── translation.md
-    │   │   └── scene-semantics.md
     │   ├── assets/
     │   │   ├── report-template.html / signature.html
     │   │   ├── example.html / example-compact.html
@@ -195,11 +190,12 @@ h2o2-skills/
     │   │   ├── agentcanary-demo.json / translation-smoke.json
     │   │   └── make_demo.py
     │   ├── scripts/
+    │   │   ├── invariants.py / quality_check.py / lint_html.py
     │   │   ├── prepare_translations.py / render_report.py
-    │   │   ├── quality_check.py / import_v13_html.py
+    │   │   ├── import_v13_html.py
     │   │   └── apple-translate/      ← SwiftPM 本地翻译工具
     │   └── tests/
-    │       ├── test_pipeline.py / test_import.py / mock_translator.py
+    │       ├── test_invariants.py / test_pipeline.py / test_import.py / mock_translator.py
     │       └── check_browser.py
     ├── h2o2-fdu-badminton-booker/
     │   ├── SKILL.md
@@ -216,6 +212,7 @@ h2o2-skills/
     │   └── SKILL.md
     ├── h2o2-paper-submission-audit/
     │   ├── SKILL.md
+    │   ├── scripts/active_sources.py / hygiene.py / report_shape.py
     │   └── references/
     │       └── report_template.md
     ├── h2o2-ai-process-auditor/

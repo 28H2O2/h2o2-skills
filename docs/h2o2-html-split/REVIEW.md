@@ -1,5 +1,9 @@
 # H2O2 HTML Skills 拆分检查记录
 
+2026-12-11 起，轨迹证据等级和研究页的机械约束改由各技能 `scripts/` 里的检查执行。下文列出的若干 `references/*.md` 是 2026-10-10 拆分时的文件，后来已删除；哈希记录仍以当天的 `migration-checks.json` 为准。
+
+
+
 2026-10-10；本地基线为 V1.4（`c5fef55`），分支 `feat/split-h2o2-html-skills`。先完成 OpenClaw 示例并查看第一轮截图，再删重复说明、调整手机连线，最后归纳 Research 入口和图形规则。没有推送 GitHub，没有删除原 Skill。
 
 任务书实际位于被忽略的 `reference/CODEX_TASK_H2O2_SPLIT_V1.md`，参考页为同目录的 `openclaw_brief_h2o2_minimal.html`。这两个文件保持原样，没有加入版本库。

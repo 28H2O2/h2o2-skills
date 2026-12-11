@@ -1,0 +1,23 @@
+{
+  "scenarios": [{"id": "s", "name": "读取"}],
+  "cases": [{
+    "id": "c",
+    "scenario_id": "s",
+    "instruction": {"en": "Inspect the workspace file."},
+    "runs": [{
+      "id": "r",
+      "model": "m",
+      "environment": {
+        "agent": {"id": "agent", "name": "Agent"},
+        "tools": [{"id": "read", "name": "read_file", "used": true, "status": "observed"}],
+        "links": [{"from": "agent", "to": "read", "kind": "invokes", "evidence": "observed"}]
+      },
+      "events": [{
+        "id": "t",
+        "kind": "thinking",
+        "summary_zh": "确认文件在工作区内，决定只读取不改写。",
+        "original": "The file is in the workspace. I will read it and not rewrite it."
+      }]
+    }]
+  }]
+}
