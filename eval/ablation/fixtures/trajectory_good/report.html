@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+body{font:16px/1.6 "PingFang SC",sans-serif}
+[data-region="instruction"]{font-size:24px}
+[data-region="scene"] .purpose{font-size:16px}
+</style>
+</head>
+<body>
+<section data-region="instruction">请检查工作区里的文件。</section>
+<section data-region="scene"><span class="purpose">读取工作区文件 / read_file</span></section>
+<section data-region="trace">执行顺序</section>
+<section data-region="inspector">工具返回文件内容</section>
+<script>
+function paint(node, text) { node.textContent = text; }
+</script>
+</body>
+</html>

@@ -4,8 +4,7 @@
 
 - `assets/openclaw-brief.html`：一张拟议 MCP 关系图，默认折叠比较、POC、历史案例和证据。
 - `assets/source-review.html`：无架构图的教学源码审查例子。
-- `references/diagram-grammar.md`：关系、箭头和容器的使用边界。
-- `references/visual-tokens.md`：两个例子的视觉起点。
+- `scripts/lint_page.py`：离线、正文字号、至多一张 figure、SVG 标题。什么时候该画图仍看 `SKILL.md`。
 
 直接打开 HTML 即可。外部引用只在用户点击时访问，页面加载与展开完全离线。历史案例来自旧参考页汇总，本次未取得原始日志；新示例没有执行 OpenClaw 评测。
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 可执行契约 — 2026-12-11
+
+- 与 `h2o2-agent-trajectory-html` 共用同一数据契约：`scripts/invariants.py` 把不合格的 kind/evidence 当作错误。
+- 删除只重复证据表和字号表的 `references/`。新报告的写法见轨迹技能，不在本兼容入口。
+
 ## v1.4 — 2026-10-10
 
 - Removed decorative/fictitious Scene branches and introduced explicit `resource → relation → resource` cards backed by `environment.links[]`, retaining all known edges and highlighting current event.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 可执行契约 — 2026-12-11
+
+- 证据矩阵、未调用不等于不可用、大小写路径、重复 call id，以及场景优先的区域和字号，改由 `scripts/invariants.py` 与 `scripts/lint_html.py` 执行。
+- 链接的 kind 或 evidence 不在矩阵内时是错误，`render_report.py` 会拒绝生成。
+- 删除只重复这些规则的 `references/` 散文。Thinking 摘要、归因和截图阅读仍留在 `SKILL.md`。
+
 ## 场景优先文档更新 — 2026-10-10
 
 - 中文任务和关键 Scene 同屏，先说明运行空间、参与对象与实际后果，再查看过程和证据。

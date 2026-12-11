@@ -13,11 +13,11 @@
 
 ## 文档规范与兼容模板
 
-2026-10-10 的场景优先更新仅修改 Skill 文档。现有 HTML、Python/Swift 脚本、JSON 和测试继续保留 V1.4；直接运行渲染器仍输出兼容布局，并未自动实现新的排版规范。制作新报告时复用其数据嵌入、翻译与事件逻辑，按 `SKILL.md` 和 `references/design-guidelines.md` 调整输出布局并验收。
+直接运行 `scripts/render_report.py` 仍输出 V1.4 布局。数据契约在 `scripts/invariants.py`：不符合证据矩阵的链接会让渲染失败。场景优先的新页面用 `scripts/lint_html.py --profile scene-first` 检查区域和字号，再按 `SKILL.md` 看截图。不要把 V1.4 模板当成新的视觉规范。
 
 ## 从 V1.4 迁移
 
-原 `h2o2-research-design-html` 目录继续可用。新 Skill 自带全部模板、脚本、示例、翻译工具与测试；单独安装即可运行，不需要旧 Skill 或 Research Skill。Python / Swift 脚本、模板、JSON 和测试按字节保留 V1.4，命令行参数及输入结构不变。
+原 `h2o2-research-design-html` 目录继续可用。新 Skill 自带全部模板、脚本、示例、翻译工具与测试；单独安装即可运行，不需要旧 Skill 或 Research Skill。命令行参数和输入结构仍兼容 V1.4。证据矩阵比早期警告更严：不合格的链接不能再生成页面。
 
 为复用已有缓存，默认翻译缓存路径仍是 `~/.cache/h2o2-research-design-html/translation-cache.json`。可以用 `--cache-path` 指定新路径，或用 `--no-cache` 关闭；这个历史名称不是对旧 Skill 目录的运行依赖。
 
@@ -89,7 +89,7 @@ python3 scripts/quality_check.py --input /tmp/cases-v14.json
 
 ## QA 与局限
 
-本仓库已通过 12 项流水线／迁移回归测试、示例严格语义检查，以及 1440px、390px、320px 浏览器交互检查。保留 macOS 浏览器自动发现和临时截图输出适配；可用 `--browser-executable` 指定 Chrome/Chromium。
+流水线、迁移、证据矩阵和 HTML 检查见 `python3 -m unittest discover -s tests -v`。1440px、390px、320px 浏览器交互检查仍是开发项；可用 `--browser-executable` 指定 Chrome/Chromium。
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -97,8 +97,8 @@ python3 tests/check_browser.py --output-dir /tmp/h2o2-v14-browser  # 需 Python 
 python3 scripts/quality_check.py --input /tmp/cases-v14.json --strict-warnings
 ```
 
-- 结构错误（未知资源 ID、重复事件 ID 等）会阻止生成。
-- 弱 Thinking 摘要、可疑翻译、文件证据不充分等输出 Warning，默认不阻断生成；`--strict-warnings` 可用作 CI 门禁。
+- 结构错误会阻止生成，包括未知资源 ID、重复事件 ID，以及 kind/evidence 不在 `scripts/invariants.py` 矩阵内。
+- 弱 Thinking 摘要、可疑翻译、仅凭命令断言文件效果等输出 Warning，默认不阻断生成；`--strict-warnings` 可用作 CI 门禁。
 - QA 不能证明机器翻译语义完全准确，也不能替代对原始 JSON / 实际文件快照的验证。
 - 渲染器提供保守的常见密钥值脱敏，但不是通用 DLP。对外分享前人工检查本地路径、隐私和凭据。
 - 若只拥有执行日志，Scene Map 只展示**已观察到**的工具，不能推断全套可用 Tool/MCP/Skill。
@@ -110,11 +110,6 @@ h2o2-agent-trajectory-html/
 ├── SKILL.md
 ├── README.md
 ├── LICENSE
-├── references/
-│   ├── design-guidelines.md
-│   ├── typography.md
-│   ├── translation.md
-│   └── scene-semantics.md
 ├── assets/
 │   ├── report-template.html
 │   ├── example.html
@@ -125,12 +120,15 @@ h2o2-agent-trajectory-html/
 │   ├── agentcanary-demo.json
 │   └── translation-smoke.json
 ├── scripts/
+│   ├── invariants.py
 │   ├── quality_check.py
+│   ├── lint_html.py
 │   ├── prepare_translations.py
 │   ├── render_report.py
 │   ├── import_v13_html.py
 │   └── apple-translate/  (SwiftPM)
 └── tests/
+    ├── test_invariants.py
     ├── test_pipeline.py
     ├── test_import.py
     └── check_browser.py

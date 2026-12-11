@@ -178,16 +178,11 @@ h2o2-skills/
     ├── h2o2-research-html/
     │   ├── SKILL.md / README.md / LICENSE
     │   ├── assets/openclaw-brief.html / source-review.html
-    │   ├── references/diagram-grammar.md / visual-tokens.md
-    │   └── tests/check_browser.py
+    │   ├── scripts/lint_page.py
+    │   └── tests/check_browser.py / test_lint_page.py
     ├── h2o2-agent-trajectory-html/      <- standalone V1.4 scripts, templates, examples, and tests
     ├── h2o2-research-design-html/       <- legacy path kept as compatibility entry point
     │   ├── SKILL.md / README.md / LICENSE / CHANGELOG.md
-    │   ├── references/
-    │   │   ├── design-guidelines.md
-    │   │   ├── typography.md
-    │   │   ├── translation.md
-    │   │   └── scene-semantics.md
     │   ├── assets/
     │   │   ├── report-template.html / signature.html
     │   │   ├── example.html / example-compact.html
@@ -196,11 +191,12 @@ h2o2-skills/
     │   │   ├── agentcanary-demo.json / translation-smoke.json
     │   │   └── make_demo.py
     │   ├── scripts/
+    │   │   ├── invariants.py / quality_check.py / lint_html.py
     │   │   ├── prepare_translations.py / render_report.py
-    │   │   ├── quality_check.py / import_v13_html.py
+    │   │   ├── import_v13_html.py
     │   │   └── apple-translate/      <- local SwiftPM translation CLI
     │   └── tests/
-    │       ├── test_pipeline.py / test_import.py / mock_translator.py
+    │       ├── test_invariants.py / test_pipeline.py / test_import.py / mock_translator.py
     │       └── check_browser.py
     ├── h2o2-fdu-badminton-booker/
     │   ├── SKILL.md
@@ -217,6 +213,7 @@ h2o2-skills/
     │   └── SKILL.md
     ├── h2o2-paper-submission-audit/
     │   ├── SKILL.md
+    │   ├── scripts/active_sources.py / hygiene.py / report_shape.py
     │   └── references/
     │       └── report_template.md
     ├── h2o2-ai-process-auditor/

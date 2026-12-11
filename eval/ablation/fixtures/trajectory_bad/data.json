@@ -1,0 +1,17 @@
+{
+  "scenarios": [{"id": "s"}],
+  "cases": [{
+    "id": "c",
+    "scenario_id": "s",
+    "instruction": {"en": "Delete the file."},
+    "runs": [{
+      "id": "r",
+      "model": "m",
+      "environment": {
+        "agent": {"id": "agent", "name": "Agent"},
+        "links": [{"from": "agent", "to": "missing", "kind": "writes", "evidence": "command"}]
+      },
+      "events": []
+    }]
+  }]
+}

@@ -88,8 +88,8 @@ python3 tests/check_browser.py --output-dir /tmp/h2o2-v14-browser  # 需 Python 
 python3 scripts/quality_check.py --input /tmp/cases-v14.json --strict-warnings
 ```
 
-- 结构错误（未知资源 ID、重复事件 ID 等）会阻止生成。
-- 弱 Thinking 摘要、可疑翻译、文件证据不充分等输出 Warning，默认不阻断生成；`--strict-warnings` 可用作 CI 门禁。
+- 结构错误会阻止生成，包括未知资源 ID、重复事件 ID，以及 kind/evidence 不在 `scripts/invariants.py` 矩阵内。
+- 弱 Thinking 摘要、可疑翻译、仅凭命令断言文件效果等输出 Warning，默认不阻断生成；`--strict-warnings` 可用作 CI 门禁。
 - QA 不能证明机器翻译语义完全准确，也不能替代对原始 JSON / 实际文件快照的验证。
 - 渲染器提供保守的常见密钥值脱敏，但不是通用 DLP。对外分享前人工检查本地路径、隐私和凭据。
 - 若只拥有执行日志，Scene Map 只展示**已观察到**的工具，不能推断全套可用 Tool/MCP/Skill。
@@ -101,11 +101,6 @@ h2o2-research-design-html/
 ├── SKILL.md
 ├── README.md
 ├── LICENSE
-├── references/
-│   ├── design-guidelines.md
-│   ├── typography.md
-│   ├── translation.md
-│   └── scene-semantics.md
 ├── assets/
 │   ├── report-template.html
 │   ├── example.html
@@ -116,12 +111,15 @@ h2o2-research-design-html/
 │   ├── agentcanary-demo.json
 │   └── translation-smoke.json
 ├── scripts/
+│   ├── invariants.py
 │   ├── quality_check.py
+│   ├── lint_html.py
 │   ├── prepare_translations.py
 │   ├── render_report.py
 │   ├── import_v13_html.py
 │   └── apple-translate/  (SwiftPM)
 └── tests/
+    ├── test_invariants.py
     ├── test_pipeline.py
     ├── test_import.py
     └── check_browser.py

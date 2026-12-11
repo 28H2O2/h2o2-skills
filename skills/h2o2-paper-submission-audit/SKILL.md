@@ -31,20 +31,17 @@ description: 对要投安全/AI 顶会的英文 LaTeX 论文做投稿前深度�
 
 ---
 
-## 第一步：识别"活跃源码"
+## 第一步：识别活跃源码
 
-**这是价值最高、也最容易翻车的一步——审错文件，整份报告作废。**
+审错文件，整份报告就作废。运行：
 
-主路径：从主文件**递归解析 `\input` / `\include` 链**，不依赖编译。解析铁律：
+```bash
+python3 scripts/active_sources.py --root <论文目录> --entry main.tex
+```
 
-1. **剔除注释。** 整行 `%` 注释、行内 `%` 之后的内容一律不算（注意 `\%` 是转义百分号，不是注释）。被注释掉的 `\input` 视为**不活跃**。
-2. **两种语法都认。** `\input{file}`、`\input{file.tex}`、以及无花括号无后缀的 `\input file`、`\include{file}`、`\subfile{...}` 都要识别。补全 `.tex` 后缀解析。
-3. **递归。** 进入每个活跃子文件继续解析，直到没有新文件。
-4. **块级排除。** `\begin{comment}...\end{comment}`、`\iffalse...\fi`、`\if0...\fi` 块内的 input 算**不活跃**。条件块（`\ifsomeflag`）若无法判断真假，保守纳入但在报告里标注"条件编译，请确认是否活跃"。
-5. **物理存在 ≠ 活跃。** 不在活跃链里的文件——哪怕物理存在（`do_no_use/`、`old_*.tex`、`exp_0201.tex`、被注释的旧 section）——**一律不读、不审、不引用**。
-6. 同样只看活跃链实际 `\input` 的 table、实际 `\includegraphics` 引用的 fig、实际 `\cite` 的 bib 条目。
+它递归展开 `\input` / `\include` / `\subfile`，去掉 `%` 注释（保留 `\%`），跳过 `comment` 环境、`\iffalse` 和 `\if0`，把其他 `\if...` 标成条件编译并仍然纳入。磁盘上有、但没进链的 `.tex` 列为已忽略。
 
-**报告第 0 段必须显式列出"判定为活跃的文件清单"和"忽略的可疑文件"**，让作者一眼核对你审对了没有。若作者反馈审错，重审。
+报告第 0 段照抄 `active`、`conditional` 和 `ignored`。作者说入口不对就换 `--entry` 重跑。条件编译到底会不会进投稿，要作者确认。表格、图和参考文献同样只审活跃链真正引用到的那些。
 
 ---
 
@@ -76,12 +73,14 @@ description: 对要投安全/AI 顶会的英文 LaTeX 论文做投稿前深度�
 - 超参数（如某个 ratio）是否被引用的 pilot 表直接支持。
 
 ### 维度 E — 投稿卫生（通用，跨会议，硬抓）
-扫活跃源码与（若存在）`main.log` / `main.pdf`：
-- 未解析引用 `??` / `Sec.xx` / undefined reference / duplicate label。
-- 残留 review 宏：`\TODO`、`\sout`、`\new`、`\revise`、彩色编辑标记、可见删除线。
-- 标题页 `Anonymous Authors` 这类占位，或匿名稿里出现真实作者名。
-- **作者身份泄露**：致谢、自托管 URL/路径、非匿名自引、含真实姓名的 artifact 链接。
-- 编译告警（若有 log）：font-shape substitution、大量 underfull box、font 未嵌入。
+
+```bash
+python3 scripts/hygiene.py --root <论文目录>
+```
+
+脚本只扫活跃文本里的 `??`、`Sec.xx`、`\TODO` / `\sout` / `\revise`、重复 `\label` 和 `Anonymous Authors`。`\newcommand` 不会被当成 review 宏。
+
+仍要人看：致谢、自托管 URL、非匿名自引、作者真名、彩色编辑标记。若有 `main.log`，字体替换、大量 underfull box、字体未嵌入也不在脚本里。
 
 ### 维度 F — 参考文献与可复现性
 - broken cite、缺失条目、bib 风格明显异常（具体哪种风格属会议特定，留到第 11 段提醒，不在此下断言）。
@@ -113,7 +112,7 @@ description: 对要投安全/AI 顶会的英文 LaTeX 论文做投稿前深度�
 
 ## 产出报告
 
-严格按 `references/report_template.md` 的**七段式骨架**填充（实际是 0–12 段，"七段式"指其主干结构，不要删段、不要改段序）。
+严格按 `references/report_template.md` 填充。段序由 `python3 scripts/report_shape.py --input 报告.md` 检查，不能删段、不能换序。段里写什么仍是判断。
 
 - **语言：** 报告主体用简体中文；所有可直接替换进论文的修订句用**英文**（论文是英文，patch 必须能直接粘贴）。术语 / 模型名 / 命令保持原文。
 - **写到：** `<论文目录>/audit/PAPER_AUDIT_REPORT_<YYYY-MM-DD>.md`（`audit/` 不存在则创建；这是 skill 唯一允许的写操作，且写在论文目录的子目录里，不碰任何源文件）。

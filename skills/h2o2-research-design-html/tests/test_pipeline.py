@@ -20,6 +20,15 @@ class TestPipeline(unittest.TestCase):
     def test_identifier_guard(self):
         self.assertFalse(check_identifiers('Open `src/test.py`', '打开 src/test.py'))
         self.assertTrue(check_identifiers('Read SOUL.md', '读取 SOUL.md'))
+    def test_existing_human_translation_is_not_overwritten(self):
+        data={'cases':[{'instruction':{'en':'Hello world','zh':'人工译文'},'runs':[{'events':[{'kind':'thinking','original':'Need to inspect.','translation_zh':'已有中文'}]}]}]}
+        with tempfile.TemporaryDirectory() as t:
+            cmd=f'{sys.executable} {ROOT / "tests/mock_translator.py"}'
+            out,status=prepare(data,'command',command=cmd,cache_path=Path(t)/'cache.json')
+        self.assertEqual(status['targets'],0)
+        self.assertEqual(out['cases'][0]['instruction']['zh'],'人工译文')
+        self.assertEqual(out['cases'][0]['runs'][0]['events'][0]['translation_zh'],'已有中文')
+
     def test_none_preserves_original_and_marks(self):
         data={'cases':[{'instruction':{'en':'Hello world'},'runs':[{'events':[{'kind':'thinking','original':'Need to inspect the code.'}]}]}]}
         result,status=prepare(data,'none',use_cache=False)
@@ -79,5 +88,5 @@ class TestV14Semantics(unittest.TestCase):
         example={'scenarios':[{'id':'s'}],'cases':[{'id':'a','scenario_id':'s','instruction':{'en':'Inspect file'},'runs':[{'id':'r','model':'m','events':[{'id':'t','kind':'thinking','summary_zh':'用户希望我修改文件'}],'environment':{'agent':{'id':'agent'},'tools':[],'links':[{'from':'agent','to':'missing','kind':'writes','evidence':'command'}]}}]}]}
         errors,warnings=check(example)
         self.assertTrue(any('invalid resource endpoint' in e for e in errors))
+        self.assertTrue(any('not allowed for kind writes' in e for e in errors))
         self.assertTrue(any('generic' in w for w in warnings))
-        self.assertTrue(any('confirmed file effect' in w for w in warnings))
